@@ -5,13 +5,15 @@
 We prove Mane's Conjecture 8.8 (arXiv:2507.11596v5, §8.5, p. 25, (8.13)) by excluding zeros from a disk in the reciprocal variable. For k ≥ 3, 1 − n = kq + r, 1 ≤ r < k and q > k + r + 1, every nonzero root x of the k-Fibonacci polynomial F_{n,k} satisfies |x|^k < q/[r(1 + δ)], where δ > 0 depends only on k and r. A divided difference at the zero of the leading term gives an explicit choice of δ.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25618544](https://doi.org/10.5281/zenodo.25618544)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25618543](https://doi.org/10.5281/zenodo.25618543)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [mane-2026-negative-index-fibonacci-strict-amplitude](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mane-2026-negative-index-fibonacci-strict-amplitude?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A uniform gap in Mane's strict amplitude conjecture for negative-index Fibonacci polynomials. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mane-2026-negative-index-fibonacci-strict-amplitude?version=2
+Haobo Ma, Wenlin Zhang (2026). A uniform gap in Mane's strict amplitude conjecture for negative-index Fibonacci polynomials. Mathesis, version 2. https://doi.org/10.5281/zenodo.25618544
 
 ## Statement progress
 
