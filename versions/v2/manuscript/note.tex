@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A uniform gap in Mane's strict amplitude conjecture for negative-index Fibonacci polynomials},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Polynomial zeros; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A uniform gap in Mane's strict amplitude conjecture\\ for negative-index Fibonacci polynomials}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Mane's Conjecture~8.8 (arXiv:2507.11596v5, \S8.5, p.~25, (8.13))
+by excluding zeros from a disk in the reciprocal variable.
+For $k\ge3$, $1-n=kq+r$, $1\le r<k$ and $q>k+r+1$, every nonzero
+root $x$ of the $k$-Fibonacci polynomial $F_{n,k}$ satisfies
+$|x|^k<q/[r(1+\delta)]$, where $\delta>0$ depends only on $k$ and $r$.
+A divided difference at the zero of the leading term gives an explicit choice of $\delta$.
+\end{abstract}
+
+\section{The strict bound}
+How close can the largest root amplitude come to Mane's upper bound?
+The answer depends on the residue of $1-n$ modulo $k$
+\cite[Fig.~3 and \S8.5]{mane}. For each positive residue in Conjecture~8.8,
+we show that the relative gap stays bounded away from zero as the quotient grows.
+
+We use the recurrence of Hoggatt and Bicknell \cite[p.~462, (4.1)]{hb}
+in Mane's notation \cite[p.~2, (1.2)--(1.4)]{mane}. The initial values
+are $F_{1,k}=1$ and $F_{j,k}=0$ for $2-k\le j\le0$. Solving backwards gives
+\[
+ F_{n,k}(x)=F_{n+k,k}(x)-\sum_{j=1}^{k-1}x^jF_{n+j,k}(x).
+\]
+Write $1-n=kq+r$, $0\le r<k$, for $n<0$. Following \cite[p.~19]{mane},
+let $\zeta_{n,k}$ be the maximum of $|x|^k$ over nonzero complex roots,
+with value zero for a vanishing polynomial or an empty set of such roots.
+Mane writes in \cite[\S8.5, Conjecture~8.8, p.~25, (8.13)]{mane}
+\begin{quote}
+``The following remains an open question. For fixed $k\ge3$ and $n<0$
+and $r\in[1,k-1]$,
+\[
+ \zeta_{n,k}<\frac qr\qquad(q>k+r+1).\text{''}
+\]
+\end{quote}
+For $1\le r<k$ and $1+r\le q\le k+r$ the factor $1+rx^k/q$ gives equality.
+Mane credits Ma and Zhang with this formula and with strictness at
+$q=k+r+1$ \cite[p.~25, Proposition~8.7 and the following item~2]{mane}.
+For larger $q$ the number of terms grows. We isolate the contribution
+that first breaks equality and bound the whole sum on a larger disk.
+
+\begin{theorem}\label{thm:main}
+Let $k,q,r$ be integers with $k\ge3$, $1\le r<k$ and $q>k+r+1$.
+Put $n=1-kq-r$. For the $k$-Fibonacci polynomials defined by
+$F_{1,k}=1$, $F_{2-k,k}=\cdots=F_{0,k}=0$ and
+$F_{m,k}(x)=F_{m+k,k}(x)-\sum_{j=1}^{k-1}x^jF_{m+j,k}(x)$
+for $m<2-k$, every nonzero complex root $x$ of $F_{n,k}$ satisfies
+\[
+ |x|^k<\frac{q}{r(1+\delta)},\qquad
+ \delta=\min\left\{\frac1{24k},\,
+ \frac{k}{2r}\frac{r!\,r^k}{(r+k)!}\frac{k!}{(k+1)^k}\right\}.
+\]
+\end{theorem}
+
+\section{The reciprocal equation}
+\begin{proof}
+Set $y=x^k$ and $a_m=F_{1-m,k}(x)$ for $m\ge0$. With $t$ a formal variable,
+the recurrence gives the shifted series $1+tG_k(t)$ of \cite[p.~9, (3.1)]{mane},
+\[
+ \sum_{m\ge0}a_mt^m=
+ \frac{\sum_{j=0}^{k-1}(xt)^j}{\sum_{j=0}^{k-1}(xt)^j-t^k}
+ =\frac{1-yt^k}{1-(1+y-xt)t^k}.
+\]
+Indeed, multiplying by the first denominator gives zero coefficients
+from degree $k$ on, and the initial values give the numerator.
+Put $R=r/q$ and $s=q-r$. We have $s\ge k+2>r$, so $R<1/2$.
+Suppose $x\ne0$ and $|y|\ge 1/[R(1+\delta)]>1$. In particular $1+y\ne0$.
+In the geometric expansion of the last fraction, the coefficient of
+$t^{kq+r}$ pairs the powers $N$ and $N-1$ of $1+y-xt$, where
+\[
+ 0\le i\le I=\left\lfloor\frac{q-r}{k+1}\right\rfloor,\quad
+ N=q-i,\quad p=ki,\quad j=r+p,\quad d=p+i .
+\]
+Indeed $kN+j=kq+r$, and $j\le N$ gives exactly this range.
+The contribution at $i$ is
+\[
+ (-x)^j(1+y)^{N-j}
+ \left[\binom Nj-\frac{y}{1+y}\binom{N-1}j\right]
+ =(-x)^j\binom Nj(1+y)^{N-j-1}(1+jy/N),
+\]
+where $\binom{N-1}N=0$ covers $j=N$. Set $z=-1/y$.
+Since $(-x)^p/(1+y)^d=z^p/(1-z)^d$,
+division by $(-x)^r\binom qr(1+y)^{q-r-1}(-y)$ gives the normalized sum
+\begin{equation}\label{eq:sum}
+ S(z)=\sum_{i=0}^{I}\frac{\binom Nj}{\binom qr}
+           \frac{z^p}{(1-z)^d}\left(z-\frac jN\right).
+\end{equation}
+Thus $F_{n,k}(x)=0$ would force $S(z)=0$ with $|z|\le R(1+\delta)$.
+
+Write $z=Ru$ and $W=(1-R)/(1-Ru)$. For $1\le i\le I$ put
+\[
+ g_i=u^p W^d,\qquad A_i=\frac{\binom Nj}{\binom qr}\frac{R^p}{(1-R)^d},
+ \qquad B_i=A_i\left(\frac{j}{NR}-1\right)>0.
+\]
+The term at $i=0$ gives $u-1$ in $S(Ru)/R$. At $u=1$ all the
+$g_i$ equal one, so the other terms sum to $-\sum B_i<0$ since $I\ge1$.
+To keep this sign information throughout the disk, write
+\[
+ g_i=1+(u-1)H_i,\qquad
+ H_i=\sum_{\ell=0}^{p-1}u^\ell+
+ u^p\frac{R}{1-Ru}\sum_{\ell=0}^{d-1}W^\ell .
+\]
+This follows by expanding $u^p-1$ and $W^d-1$. Consequently
+\begin{equation}\label{eq:G}
+ \frac{S(Ru)}R=(u-1)G-\sum_{i=1}^I B_i,\qquad
+ G=1+\sum_{i=1}^I(A_i g_i-B_iH_i).
+\end{equation}
+
+\medskip
+\noindent\textit{Bounding the correction.}
+Put $M_i=p+dr/s$.
+We first estimate the coefficients independently of $u$. For $i\ge1$ put
+$\alpha_p=r!r^p/(r+p)!$. Cancelling factorials gives
+\[
+ D_i=\frac{A_i}{\alpha_p}
+ =\frac{\prod_{h=0}^{d-1}(1-h/s)}{\prod_{h=0}^{i-1}(1-h/q)}.
+\]
+All factors are positive since $d\le s$. Pair the first $i+1$ numerator
+factors with the denominator extended through $h=i$. Each ratio is at
+most one. Since $d-2\ge i+1$ and $d-1\ge k$, retaining the last two
+numerator factors yields
+\[
+ \frac{D_i}{1-i/q}\le (1-k/s)(1-(k-1)/s).
+\]
+Now $(1-(k-1)/s)(1+r/s)\le1$ since $r\le k-1$. Also
+$(1-k/s)(1+r/(kq))^2\le(1-k/s)(1+1/s)^2\le1$ by expansion.
+Thus $D_i\le1$ and
+\[
+ \frac{D_i(q+r/k)^2}{(q-i)s}
+ =\frac{D_i}{1-i/q}(1+r/s)(1+r/(kq))^2\le1.
+\]
+As $B_i/A_i=p(q+r/k)/(r(q-i))$ and $M_i=p(q+r/k)/s$, we obtain
+\begin{equation}\label{eq:majorant}
+ A_i+B_iM_i\le L_i,\qquad
+ L_i=\alpha_{ki}(1+(ki)^2/r).
+\end{equation}
+
+To bound $L_1$, regard $r$ as real in $[1,k-1]$ and use
+$\alpha_k=\prod_{h=1}^k r/(r+h)$. Then
+\[
+ r\frac{d}{dr}\log(\alpha_k/r)
+ =\sum_{h=1}^k\frac{h}{r+h}-1
+ \ge\frac{k(k+1)}{2(2k-1)}-1\ge0 .
+\]
+Hence $L_1=(r+k^2)\alpha_k/r$ is largest at $r=k-1$, with value
+$a_k=(k-1)!(k-1)^{k-1}(k^2+k-1)/(2k-1)!$.
+Here $a_3=11/15$, $a_4=171/280$ and for $k\ge4$,
+\[
+ \frac{a_{k+1}}{a_k}
+ =\frac{k}{2(2k+1)}
+ \left(1+\frac1{k-1}\right)^{k-1}
+ \frac{k^2+3k+1}{k^2+k-1}<1 .
+\]
+Indeed, replacing the middle factor by $e<11/4$ reduces this to
+$5k^3-9k^2-19k-8>0$, whose left side has positive coefficients in $k-4$.
+
+Finally, for $i\ge1$ the quadratic factor in $L_i$ increases by a ratio
+at most four. Therefore
+\[
+ \frac{L_{i+1}}{L_i}\le 4\prod_{h=1}^k\frac{r}{r+ki+h}
+ \le 4\prod_{h=1}^k\frac{k-1}{2k-1+h}.
+\]
+This gives $2/21$ for $k=3$ and $9/220$ for $k=4$. For $k\ge5$ each
+fraction is below $1/2$, giving at most $4/2^k\le1/8$.
+Thus $L_1\le11/15$ and $L_{i+1}\le L_i/8$ throughout.
+
+\medskip
+\noindent\textit{Enlarging the disk.}
+For $|u|\le1+\delta$ set $T=(1-\delta)^{-1}$. Then $|u|\le T$ and
+\[
+ |W|\le\frac{1}{1-(r/s)\delta}\le T,\qquad
+ \left|\frac{R}{1-Ru}\right|\le (r/s)T .
+\]
+The finite sums defining $H_i$ now give
+$|g_i|\le T^{p+d}$ and $|H_i|\le(p+dr/s)T^{p+d}$.
+Since $p+d=(2k+1)i$, Bernoulli's inequality gives
+\[
+ T^{-(2k+1)}\ge 1-(2k+1)\delta\ge 9/10 .
+\]
+Combining \eqref{eq:G} and \eqref{eq:majorant}, we obtain
+\[
+ |G-1|\le\sum_{i=1}^I L_i(10/9)^i
+ \le\frac{11/15}{9/10-1/8}=\frac{88}{93}<1 .
+\]
+Hence $|G|^2<2\Re G$, or $\Re(1/G)>1/2$.
+On the other hand $D_1=\prod_{h=1}^k(1-h/s)\ge k!/(k+1)^k$
+by $s\ge k+1$. The first correction therefore satisfies
+\[
+ B_1=\alpha_k D_1\frac{kq+r}{r(q-1)}
+ >\frac{k}{r}\alpha_k\frac{k!}{(k+1)^k}\ge2\delta .
+\]
+At a zero, \eqref{eq:G} would give
+$\Re(u-1)=(\sum_{i=1}^I B_i)\Re(1/G)>\delta$,
+contrary to $|u|\le1+\delta$.
+\end{proof}
+
+\section{Consequences and verification}
+Theorem~\ref{thm:main} proves Conjecture~8.8. Indeed, the maximum over a
+nonempty finite set of nonzero roots preserves the strict bound, and the
+default value zero satisfies it as well. For example, $k=3$ and $r=2$
+give $\delta=3/320$, so the amplitude is less than $160q/323$ for $q\ge7$.
+
+Mane's discussion of the branches in \cite[pp.~20, 24]{mane} suggests
+comparing their growth for different residues. Our estimate bounds each
+positive branch separately. It gives no comparison between their slopes.
+For $r=0$ the scaling $R=r/q$ degenerates.
+
+\paragraph{Formal scope.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/9727317fd18c7ece01b4a6bc69a8a0af4bf2581d/D5/S3/Zeros/NegativeIndexFibonacciStrictAmplitude.lean}{\texttt{conjecture\_8\_8}}
+proves $\zeta_{1-kq-r,k}<q/r$ in the stated range, with
+\href{https://github.com/the-omega-institute/trureturing/blob/9727317fd18c7ece01b4a6bc69a8a0af4bf2581d/D5/S3/Zeros/NegativeIndexFibonacciAmplitudeBound.lean}{\texttt{amplitude}}
+equal to zero for a vanishing polynomial or an empty set of nonzero roots.
+The \href{https://github.com/the-omega-institute/trureturing/blob/9727317fd18c7ece01b4a6bc69a8a0af4bf2581d/D5/S3/Zeros/NegativeIndexFibonacciReciprocal.lean}{reciprocal equivalence}
+transfers the root equation for $x\ne0$ and $x^k\ne-1$.
+The \href{https://github.com/the-omega-institute/trureturing/blob/9727317fd18c7ece01b4a6bc69a8a0af4bf2581d/D5/S3/Zeros/NegativeIndexFibonacciStrictCoefficients.lean}{coefficient estimates}
+\texttt{A\_add\_B\_mul\_m\_le} and \texttt{sum\_L\_le} give
+\eqref{eq:majorant} and the unweighted sum bound $77/95$.
+The larger disk and the explicit relative gap are proved here in writing.
+
+\begin{thebibliography}{9}
+\bibitem{hb} V.~E. Hoggatt, Jr. and Marjorie Bicknell,
+\emph{Generalized Fibonacci Polynomials}, The Fibonacci Quarterly
+\textbf{11} (1973), 457--465.
+\href{https://doi.org/10.1080/00150517.1973.12430785}{doi:10.1080/00150517.1973.12430785}.
+\bibitem{mane} S.~R. Mane, \emph{Identically vanishing $k$-generalized Fibonacci polynomials},
+\href{https://arxiv.org/pdf/2507.11596v5}{arXiv:2507.11596v5} (2026).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "A uniform gap in Mane's strict amplitude conjecture for negative-index Fibonacci polynomials"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-25"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/mane-2026-negative-index-fibonacci-strict-amplitude?version=2"
+license: "CC-BY-4.0"
